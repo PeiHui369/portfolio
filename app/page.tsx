@@ -2,12 +2,17 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, MapPin, ExternalLink, Code2, Leaf, BarChart3, Database } from 'lucide-react';
+import Link from 'next/link';
 import Image from 'next/image';
-// --- Components ---
+import { 
+  Github, Linkedin, Mail, MapPin, ExternalLink, Code2, 
+  Leaf, BarChart3, Globe, ArrowRight, Users, Briefcase, Calendar, 
+  ChevronRight, Trophy, Star, Award
+} from 'lucide-react';
+
+// --- COMPONENTS ---
 
 // 1. Hero Section
-// 1. Hero Section (Updated with Photo)
 const Hero = () => {
   return (
     <section className="min-h-screen flex items-center px-6 md:px-20 bg-gradient-to-br from-blue-50 via-white to-blue-100/30 text-slate-900 pt-20 md:pt-0">
@@ -23,16 +28,16 @@ const Hero = () => {
             Software Engineering Student @ Universiti Malaya
           </span>
           <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight text-slate-900">
-            Building <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-sky-500">Sustainable Solutions</span> <br />
-            Through Code & AI.
+            Building <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-sky-500">Impactful Tech</span> <br />
+            & Sustainable Solutions.
           </h1>
           <p className="text-slate-600 text-xl max-w-2xl mb-8 leading-relaxed">
-            I am <strong>Lee Pei Hui</strong>, a final-year student (CGPA 3.91) bridging the gap between complex algorithms and environmental impact.
+            I am <strong>Lee Pei Hui</strong>, a final-year student (CGPA 3.91) combining software engineering with global leadership and environmental advocacy.
           </p>
           
           <div className="flex flex-wrap gap-4">
-            <a href="#projects" className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-lg shadow-blue-600/20 transition-all">
-              View My Work
+            <a href="#experience" className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-lg shadow-blue-600/20 transition-all">
+              View Experience
             </a>
             <a href="mailto:leepeihui.lph@gmail.com" className="px-8 py-3 bg-white border border-slate-200 hover:border-blue-400 text-slate-700 rounded-full transition-all flex items-center gap-2 shadow-sm hover:shadow-md">
               <Mail size={18} /> Contact Me
@@ -52,9 +57,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="relative flex justify-center md:justify-end"
         >
-          {/* Decorative Circle Behind */}
           <div className="absolute top-0 right-10 w-72 h-72 bg-blue-200 rounded-full blur-3xl opacity-30 -z-10"></div>
-          
           <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full border-4 border-white shadow-2xl overflow-hidden">
             <Image 
               src="/profile.png" 
@@ -71,165 +74,276 @@ const Hero = () => {
   );
 };
 
-// 2. Stats / About Section
-const Stats = () => {
-  const stats = [
-    { label: "CGPA (First Class)", value: "3.91", icon: <Code2 /> },
-    { label: "Fellowship Selection", value: "Top 10%", desc: "NUS Young Fellowship", icon: <BarChart3 /> },
-    { label: "Eco Champion", value: "2024", desc: "WWF Awards", icon: <Leaf /> },
-  ];
-
+// 2. Professional Experience (iFAST)
+const ProfessionalExperience = () => {
   return (
-    <section className="py-20 bg-white px-6 md:px-20 border-t border-slate-100">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {stats.map((stat, index) => (
-          <motion.div 
-            key={index}
-            whileHover={{ y: -5 }}
-            className="p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-lg hover:border-blue-200 transition-all"
-          >
-            <div className="text-blue-600 mb-4">{stat.icon}</div>
-            <h3 className="text-4xl font-bold mb-2 text-slate-900">{stat.value}</h3>
-            <p className="text-lg font-semibold text-slate-700">{stat.label}</p>
-            {stat.desc && <p className="text-slate-500 text-sm mt-1">{stat.desc}</p>}
-          </motion.div>
-        ))}
+    <section id="experience" className="py-24 bg-white px-6 md:px-20">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-12">
+          <span className="text-blue-600 font-semibold tracking-wide uppercase text-sm">Professional Career</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-2 flex items-center gap-3">
+            <Briefcase className="text-blue-600" /> Work Experience
+          </h2>
+        </div>
+
+        <div className="bg-slate-50 p-8 md:p-12 rounded-3xl border border-slate-200 shadow-sm hover:shadow-lg transition-all">
+          <div className="flex flex-col md:flex-row justify-between items-start mb-6">
+            <div>
+              <h3 className="text-2xl font-bold text-slate-900">iFAST Global Hub.AI</h3>
+              <p className="text-blue-600 font-medium text-lg">Project Analyst Intern (IT Partnership)</p>
+            </div>
+            <div className="mt-2 md:mt-0 flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 text-sm font-semibold text-slate-600">
+              <Calendar size={14} /> July 2024 - March 2025
+            </div>
+          </div>
+          
+          <p className="text-slate-600 mb-8 leading-relaxed text-lg">
+            Managed end-to-end project lifecycles for a global digital banking platform. Bridged the technical gap between developers and business stakeholders to deliver high-impact financial tech solutions.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white p-6 rounded-xl border border-slate-100">
+              <h4 className="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                <Globe size={16} className="text-blue-500"/> UK iFAST Global Bank Migration
+              </h4>
+              <p className="text-slate-500 text-sm">
+                Streamlined Fixed Term Deposit data migration by developing an Excel-based automation tool. Ensured 100% data validation accuracy across redundant fields.
+              </p>
+            </div>
+            <div className="bg-white p-6 rounded-xl border border-slate-100">
+              <h4 className="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                <Code2 size={16} className="text-blue-500"/> Deposit UI Revamp 3.0
+              </h4>
+              <p className="text-slate-500 text-sm">
+                Prototyped initial UI proposals using Figma to streamline communication between IT and Business Units.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 };
 
-// 3. Project Card Component
-const ProjectCard = ({ title, role, desc, tags, impact }: any) => (
-  <div className="group relative bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:border-blue-300 transition-all duration-300">
-    <div className="p-8">
-      <div className="flex justify-between items-start mb-4">
-        <div>
-          <h3 className="text-2xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">{title}</h3>
-          <p className="text-blue-500 text-sm font-medium mt-1">{role}</p>
-        </div>
-        <ExternalLink className="text-slate-400 group-hover:text-blue-600 transition-colors" size={20} />
-      </div>
-      <p className="text-slate-600 mb-6 leading-relaxed">
-        {desc}
-      </p>
+// 3. Featured Technical Project
+const TechnicalProject = () => {
+  return (
+    <section className="py-24 bg-slate-900 text-white px-6 md:px-20 overflow-hidden relative">
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-blue-600/10 blur-3xl rounded-full pointer-events-none"></div>
       
-      {impact && (
-        <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
-          <p className="text-blue-800 text-sm"><strong>Impact:</strong> {impact}</p>
+      <div className="max-w-6xl mx-auto relative z-10">
+        <div className="flex flex-col md:flex-row gap-12 items-center">
+          <div className="flex-1">
+            <span className="text-blue-400 font-bold tracking-wide uppercase text-sm mb-2 block">Featured Technical Project</span>
+            <h2 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">
+              Anti-Fraud Attendance Management System
+            </h2>
+            <p className="text-slate-300 text-lg mb-8 leading-relaxed">
+              Developed a full-stack system to eliminate proxy attendance in universities. Leveraged multi-factor authentication including facial recognition and real-time liveness detection.
+            </p>
+            
+            <div className="flex flex-wrap gap-3 mb-8">
+              {["Flutter", "Google ML Kit", "Supabase", "Python", "Computer Vision"].map((tag, i) => (
+                <span key={i} className="px-3 py-1 bg-slate-800 border border-slate-700 rounded-full text-sm text-blue-200">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <Link href="/projects/anti-fraud" className="inline-flex items-center gap-2 text-white font-bold border-b-2 border-blue-500 pb-1 hover:text-blue-400 transition-colors">
+              View Project Details <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="flex-1 bg-slate-800 p-8 rounded-2xl border border-slate-700 shadow-2xl">
+            <div className="space-y-6">
+              <div className="flex gap-4 items-start">
+                <div className="bg-blue-600 p-2 rounded-lg shrink-0"><Code2 size={20}/></div>
+                <div>
+                  <h4 className="font-bold text-lg">Privacy-First Architecture</h4>
+                  <p className="text-slate-400 text-sm">Converts facial images to encrypted embeddings, storing only encodings instead of raw photos.</p>
+                </div>
+              </div>
+              <div className="flex gap-4 items-start">
+                <div className="bg-green-600 p-2 rounded-lg shrink-0"><Leaf size={20}/></div>
+                <div>
+                  <h4 className="font-bold text-lg">Hardware-Free Solution</h4>
+                  <p className="text-slate-400 text-sm">Cost-effective solution designed for both physical and online classes without expensive biometric scanners.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      )}
-
-      <div className="flex flex-wrap gap-2 mt-auto">
-        {tags.map((tag: string, i: number) => (
-          <span key={i} className="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-full border border-slate-200">
-            {tag}
-          </span>
-        ))}
       </div>
-    </div>
-  </div>
-);
+    </section>
+  );
+};
 
-// 4. Projects Section
-const Projects = () => {
-  const projects = [
+// 4. International Experience (3 Items)
+const InternationalExperience = () => {
+  const experiences = [
     {
-      title: "Anti-Fraud Attendance System",
-      role: "Full-Stack Developer",
-      desc: "Developed a secure attendance system leveraging facial recognition and liveness detection to eliminate proxy attendance. Implemented privacy-first architecture by storing encrypted face embeddings instead of raw images.",
-      impact: "Solved academic dishonesty issues with secure, hardware-free biometric authentication.",
-      tags: ["Flutter", "Supabase", "Google ML Kit", "Python", "PostgreSQL"]
+      country: "Singapore",
+      program: "NUS Young Fellowship Programme",
+      org: "National University of Singapore",
+      desc: "Selected as 1 of 100 global participants. Engaged in intensive research on Generative AI and Data-Centric AI.",
+      year: "2025",
+      color: "bg-blue-100 text-blue-800"
     },
     {
-      title: "US-China Trade Impact Dashboard",
-      role: "Data Scientist",
-      desc: "Designed an interactive dashboard using Dash & Plotly to visualize trade trends. Integrated LSTM & ARIMA machine learning models to forecast future trade flows and analyzed public sentiment using NLP.",
-      impact: "Provided data-driven insights into the economic impact of tariffs on global trade.",
-      tags: ["Python", "Dash", "Plotly", "Machine Learning", "NLP"]
+      country: "Australia",
+      program: "Blue Marble Study Tour",
+      org: "Deakin University",
+      desc: "Engaged in cross-cultural academic exchange focused on sustainability and global innovation practices.",
+      year: "2024",
+      color: "bg-indigo-100 text-indigo-800"
     },
     {
-      title: "SmartGrow IoT System",
-      role: "IoT Engineer",
-      desc: "Engineered a modular smart planting system using microservices and MQTT for real-time sensor communication. Led a 16-person team using Agile methodologies.",
-      impact: "Achieved 90% task completion rate and successfully deployed real-time monitoring.",
-      tags: ["IoT", "MQTT", "Microservices", "Agile Scrum"]
+      country: "Indonesia",
+      program: "SEGTA (Green Tech Applications)",
+      org: "Universitas Airlangga",
+      desc: "Conducted field research at Mount Bromo on solar power and EV tech. Analyzed environmental data using AirFeel technology.",
+      year: "2023 & 2024",
+      color: "bg-green-100 text-green-800"
     }
   ];
 
   return (
-    <section id="projects" className="py-24 bg-slate-50 px-6 md:px-20">
-      <div className="mb-16">
-        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Featured Projects</h2>
-        <p className="text-slate-600 max-w-2xl">
-          A selection of technical projects focusing on security, data analytics, and IoT.
-        </p>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projects.map((p, i) => <ProjectCard key={i} {...p} />)}
+    <section className="py-24 bg-white px-6 md:px-20">
+      <div className="max-w-7xl mx-auto">
+        <div className="mb-12">
+          <span className="text-blue-600 font-semibold tracking-wide uppercase text-sm">Global Exposure</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-2 flex items-center gap-3">
+            <Globe className="text-blue-600" /> International Experience
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {experiences.map((exp, i) => (
+            <motion.div 
+              key={i}
+              whileHover={{ y: -5 }}
+              className="p-8 rounded-2xl border border-slate-100 shadow-lg bg-white flex flex-col h-full"
+            >
+              <div className={`w-fit px-3 py-1 rounded-full text-xs font-bold uppercase mb-6 ${exp.color}`}>
+                {exp.country}
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-2">{exp.program}</h3>
+              <p className="text-slate-500 font-medium text-sm mb-4">{exp.org} • {exp.year}</p>
+              <p className="text-slate-600 leading-relaxed text-sm flex-grow">
+                {exp.desc}
+              </p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
 };
 
-// 5. Impact & Sustainability Section
-const Impact = () => {
+// 5. Awards & Achievements
+const Achievements = () => {
+  const awards = [
+    {
+      title: "Champion - Test Design Competition",
+      org: "Malaysia Software Testing Board (MSTB)",
+      year: "2025",
+      desc: "Demonstrated excellence in software testing methodologies."
+    },
+    {
+      title: "YSEALI Seeds for the Future Grant",
+      org: "U.S. Mission to ASEAN",
+      year: "2025",
+      desc: "Received prestigious grant to develop algae-based bioplastics (Algalution project)."
+    },
+    {
+      title: "WWF Eco Champion Award",
+      org: "World Wide Fund for Nature",
+      year: "2024",
+      desc: "Recognized for outstanding advocacy in sustainable development."
+    }
+  ];
+
   return (
-    <section className="py-24 bg-white px-6 md:px-20 relative overflow-hidden">
-      {/* Subtle decorative blob */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-blue-50 to-transparent pointer-events-none" />
-      
-      <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-12 flex items-center gap-3">
-        <Leaf className="text-blue-600" /> Sustainability & Leadership
-      </h2>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-        {/* Card 1 */}
-        <div className="space-y-8">
-          <div className="pl-6 border-l-4 border-blue-600">
-            <h3 className="text-2xl font-bold text-slate-900">YSEALI Algalution Project</h3>
-            <p className="text-blue-600 font-medium mb-2">Project Coordinator</p>
-            <p className="text-slate-600 leading-relaxed">
-              Spearheaded a U.S. government-backed initiative to develop algae-based bioplastics. Coordinated R&D with academic institutions to combat plastic waste in Southeast Asia.
-            </p>
-          </div>
-          <div className="pl-6 border-l-4 border-sky-400">
-            <h3 className="text-2xl font-bold text-slate-900">WWF Eco Champion 2024</h3>
-            <p className="text-sky-500 font-medium mb-2">Award Recipient</p>
-            <p className="text-slate-600 leading-relaxed">
-              Recognized for advocacy in sustainable development and organizing workshops on green technology applications.
-            </p>
-          </div>
-        </div>
-
-        {/* Card 2: International */}
-        <div className="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm">
-          <h3 className="text-xl font-bold text-slate-900 mb-6">International Exposure</h3>
-          <ul className="space-y-4">
-            <li className="flex gap-4">
-              <div className="w-2 h-2 mt-2 rounded-full bg-blue-600 flex-shrink-0" />
-              <div>
-                <strong className="text-slate-900 block">NUS Young Fellowship (Singapore)</strong>
-                <span className="text-slate-500 text-sm">Selected as 1 of 2 students from UM (Top 100 global). Focused on AI & PhD Research.</span>
+    <section className="py-20 bg-blue-50 px-6 md:px-20">
+      <div className="max-w-5xl mx-auto">
+        <h2 className="text-3xl font-bold text-center text-slate-900 mb-12 flex justify-center items-center gap-3">
+          <Trophy className="text-yellow-500" /> Honors & Awards
+        </h2>
+        <div className="space-y-4">
+          {awards.map((award, i) => (
+            <div key={i} className="flex items-center p-6 bg-white rounded-xl shadow-sm border border-slate-100 hover:border-blue-300 transition-colors">
+              <div className="bg-yellow-100 p-3 rounded-full mr-6 shrink-0">
+                <Award className="text-yellow-600" size={24} />
               </div>
-            </li>
-            <li className="flex gap-4">
-              <div className="w-2 h-2 mt-2 rounded-full bg-blue-600 flex-shrink-0" />
               <div>
-                <strong className="text-slate-900 block">SEGTA (Indonesia)</strong>
-                <span className="text-slate-500 text-sm">Field research on Solar Power & EV tech at Mount Bromo.</span>
+                <h3 className="text-lg font-bold text-slate-900">{award.title}</h3>
+                <p className="text-blue-600 font-medium text-sm">{award.org}</p>
+                <p className="text-slate-500 text-sm mt-1">{award.desc}</p>
               </div>
-            </li>
-          </ul>
+              <div className="ml-auto text-slate-400 font-bold text-xl hidden md:block">
+                {award.year}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
 };
 
-// 6. Footer
+// 6. Leadership Section
+const Leadership = () => {
+  const roles = [
+    {
+      role: "Project Coordinator",
+      org: "YSEALI Algalution",
+      desc: "Spearheaded a sustainable development project for algae-based bioplastics."
+    },
+    {
+      role: "Creative & Design Team Lead",
+      org: "Google Developer Groups on Campus UM",
+      desc: "Led a design team to strategize branding materials and elevate user engagement."
+    },
+    {
+      role: "Vice Treasurer",
+      org: "Universiti Malaya Startup Community",
+      desc: "Managed financial planning and resources for startup initiatives."
+    },
+    {
+      role: "Head of Multimedia",
+      org: "UM Hackathon",
+      desc: "Directed publicity strategies and content creation for university-wide hackathons."
+    }
+  ];
+
+  return (
+    <section className="py-24 bg-white px-6 md:px-20">
+      <div className="max-w-7xl mx-auto">
+        <div className="mb-12">
+          <span className="text-blue-600 font-semibold tracking-wide uppercase text-sm">Leadership</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-2 flex items-center gap-3">
+            <Users className="text-blue-600" /> Community & Leadership
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {roles.map((role, i) => (
+            <div key={i} className="p-6 bg-slate-50 rounded-xl border-l-4 border-blue-500 shadow-sm hover:shadow-md transition-all">
+              <h3 className="text-xl font-bold text-slate-900">{role.role}</h3>
+              <p className="text-blue-600 font-medium mb-3">{role.org}</p>
+              <p className="text-slate-600 text-sm">{role.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// 7. Footer
 const Footer = () => (
-  <footer className="py-12 bg-white text-center text-slate-400 border-t border-slate-100">
+  <footer className="py-12 bg-slate-900 text-center text-slate-400 border-t border-slate-800">
     <p>© {new Date().getFullYear()} Lee Pei Hui. Built with Next.js & Tailwind.</p>
     <div className="flex justify-center gap-4 mt-4">
       <span className="flex items-center gap-1 text-xs"><MapPin size={12}/> Based in Kuala Lumpur</span>
@@ -241,9 +355,11 @@ export default function Home() {
   return (
     <main className="bg-white min-h-screen selection:bg-blue-100 selection:text-blue-900">
       <Hero />
-      <Stats />
-      <Projects />
-      <Impact />
+      <ProfessionalExperience />
+      <TechnicalProject />
+      <InternationalExperience />
+      <Achievements />
+      <Leadership />
       <Footer />
     </main>
   );
